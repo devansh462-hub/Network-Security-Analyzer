@@ -1,12 +1,19 @@
 import os
 import time
-import requests
-from scapy.all import sniff, IP, TCP, UDP
-from collections import defaultdict
+import requests  # type: ignore
+from scapy.all import sniff, IP, TCP, UDP  # type: ignore
 from datetime import datetime
+from dotenv import load_dotenv  # type: ignore
+
+# Try to load .env from the project root if it exists
+project_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+env_path = os.path.join(project_dir, '.env')
+
+if os.path.exists(env_path):
+    load_dotenv(env_path)
 
 # Configuration
-API_URL = os.getenv('API_URL', 'http://localhost:5000')
+API_URL = os.getenv('API_URL') or os.getenv('VITE_API_URL') or 'http://localhost:5000'
 USER_ID = os.getenv('USER_ID')
 
 # Thresholds
@@ -14,8 +21,9 @@ DOS_THRESHOLD = 100  # packets per second
 PORT_SCAN_THRESHOLD = 20  # ports per second
 
 # State tracking
-packet_counts = defaultdict(int)
-port_scans = defaultdict(set)
+from typing import Dict, Set
+packet_counts: Dict[str, int] = {}
+port_scans: Dict[str, Set[int]] = {}
 last_check = time.time()
 
 def log_packet(packet_data):
@@ -64,11 +72,13 @@ def process_packet(packet):
         current_time = time.time()
         
         # Track packets for DoS detection
-        packet_counts[src_ip] += 1
+        packet_counts[src_ip] = packet_counts.get(src_ip, 0) + 1
         
         # Track ports for Scan detection
         if TCP in packet:
             dst_port = packet[TCP].dport
+            if src_ip not in port_scans:
+                port_scans[src_ip] = set()
             port_scans[src_ip].add(dst_port)
 
         # Check thresholds every second
@@ -125,7 +135,7 @@ def start_capture():
     try:
         # Check for Npcap/WinPcap on Windows
         if os.name == 'nt':
-            from scapy.arch.windows import get_windows_if_list
+            from scapy.arch.windows import get_windows_if_list  # type: ignore
             interfaces = get_windows_if_list()
             if not interfaces:
                 print("[ERROR] No network interfaces found. Make sure Npcap is installed in API-compatible mode.")
