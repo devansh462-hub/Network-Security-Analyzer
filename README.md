@@ -5,12 +5,14 @@ A comprehensive real-time network security analyzer that monitors, detects, and 
 ## 🎯 Features
 
 ### Real-Time Dashboard
+
 - Live network traffic visualization
 - Active alerts feed with color-coded severity levels
 - Threat level monitoring
 - Packet statistics and analytics
 
 ### Packet Analysis
+
 - Python-based packet capture using Scapy
 - Real-time threat detection:
   - Port scan detection
@@ -19,12 +21,14 @@ A comprehensive real-time network security analyzer that monitors, detects, and 
 - Automatic classification (normal/suspicious/malicious)
 
 ### Alert Management
+
 - Color-coded severity levels (Low, Medium, High, Critical)
 - Alert status tracking (Unresolved, Investigating, Resolved)
 - Real-time notifications
 - Detailed threat information
 
 ### Comprehensive Logging
+
 - Searchable packet logs
 - Protocol filtering
 - Status-based filtering
@@ -32,6 +36,7 @@ A comprehensive real-time network security analyzer that monitors, detects, and 
 - Pagination support
 
 ### Security Reports
+
 - One-click report generation
 - Severity breakdown analysis
 - Threat type statistics
@@ -39,6 +44,7 @@ A comprehensive real-time network security analyzer that monitors, detects, and 
 - Historical tracking
 
 ### Settings & Configuration
+
 - Customizable alert thresholds
 - Email notification preferences
 - Role-based access control (Admin, Analyst, Viewer)
@@ -97,17 +103,20 @@ NetShield/
 ### Installation
 
 #### 1. Clone the Repository
+
 ```bash
 git clone https://github.com/anuragchoudhary2313/Major-Project-Net-Shield-.git
 cd Major-Project-Net-Shield-/project
 ```
 
 #### 2. Install Frontend Dependencies
+
 ```bash
 npm install
 ```
 
 #### 3. Install Python Dependencies
+
 ```bash
 cd ../capture
 pip install -r requirements.txt
@@ -130,19 +139,24 @@ PORT=5000
 ### Running the Application
 
 #### 1. Start MongoDB
+
 Ensure MongoDB Atlas connection is active or run local MongoDB server.
 
 #### 2. Start the Frontend Development Server
+
 ```bash
 npm run dev
 ```
+
 Open `http://localhost:5173` in your browser.
 
 #### 3. Create User Account
+
 - Sign up with email and password
 - Your account will be created in MongoDB
 
 #### 4. Run Packet Analyzer (Terminal 2)
+
 ```bash
 cd capture
 export USER_ID='your-user-id-from-mongodb'
@@ -150,6 +164,7 @@ sudo -E python3 packet_analyzer.py
 ```
 
 **Windows (PowerShell):**
+
 ```powershell
 cd capture
 $env:USER_ID='your-user-id'
@@ -165,12 +180,14 @@ python3 packet_analyzer.py
 3. **Suspicious Access**: Monitors access to commonly exploited ports
 
 ### Authentication
+
 - Email/password authentication
 - Secure JWT token management
 - Session management
 - Role-based access control
 
 ### Data Protection
+
 - MongoDB encryption at rest
 - HTTPS recommended for production
 - Password hashing with bcrypt
@@ -186,6 +203,7 @@ python3 packet_analyzer.py
 - **reports**: Generated security reports
 
 ### Indexes
+
 - User ID indexes for fast queries
 - Timestamp indexes for sorting
 - Status indexes for filtering
@@ -195,6 +213,7 @@ python3 packet_analyzer.py
 ### Alert Thresholds (Settings Page)
 
 Configure in the application Settings:
+
 - **Low Priority**: 1-50 alerts
 - **Medium Priority**: 1-25 alerts
 - **High Priority**: 1-10 alerts
@@ -281,6 +300,7 @@ sudo nano /etc/systemd/system/netshield.service
 ```
 
 Add:
+
 ```
 [Unit]
 Description=Net Shield Packet Analyzer
@@ -299,6 +319,7 @@ WantedBy=multi-user.target
 ```
 
 Then:
+
 ```bash
 sudo systemctl enable netshield
 sudo systemctl start netshield
@@ -339,6 +360,7 @@ This project is for educational and defensive security purposes.
 ## 🤝 Contributing
 
 Contributions are welcome! Please:
+
 1. Fork the repository
 2. Create a feature branch
 3. Follow existing code style
@@ -349,6 +371,7 @@ Contributions are welcome! Please:
 ## 📞 Support
 
 For issues or questions:
+
 1. Check the troubleshooting section
 2. Review existing GitHub issues
 3. Create a new issue with detailed information

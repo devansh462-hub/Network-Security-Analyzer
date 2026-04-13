@@ -10,7 +10,7 @@ import { Log } from './models/Log.js';
 import { Alert } from './models/Alert.js';
 import { Report } from './models/Report.js';
 
-dotenv.config({ path: '../.env' });
+dotenv.config();
 
 const app = express();
 
